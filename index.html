@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrendyStyle - Fashion Store for Men & Women</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-content">
+                <div class="logo">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>TrendyStyle</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#clothes">Clothes</a></li>
+                    <li><a href="#shoes">Shoes</a></li>
+                    <li><a href="#offers">Offers</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                </ul>
+                <div class="nav-icons">
+                    <button class="search-btn"><i class="fas fa-search"></i></button>
+                    <button class="cart-btn" id="cartBtn"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></button>
+                    <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Welcome to TrendyStyle</h1>
+            <p>Discover the Latest Fashion Trends for Men & Women</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="document.getElementById('clothes').scrollIntoView({behavior: 'smooth'})">Shop Now</button>
+                <button class="btn btn-secondary">View Offers</button>
+            </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1000&h=500&fit=crop" alt="Fashion Banner" class="hero-image">
+    </section>
+
+    <!-- Offers Banner -->
+    <section id="offers" class="offers-banner">
+        <div class="container">
+            <div class="offer-card">
+                <div class="offer-icon">
+                    <i class="fas fa-percent"></i>
+                </div>
+                <h3>30% OFF</h3>
+                <p>on selected items</p>
+                <small class="offer-code">Code: TREND30</small>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">
+                    <i class="fas fa-truck"></i>
+                </div>
+                <h3>FREE Shipping</h3>
+                <p>across India on orders above ₹500</p>
+                <small class="offer-code">No code needed</small>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">
+                    <i class="fas fa-rupee-sign"></i>
+                </div>
+                <h3>GST Included</h3>
+                <p>Transparent pricing with all taxes</p>
+                <small class="offer-code">Price shown final</small>
+            </div>
+            <div class="offer-card">
+                <div class="offer-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>UPI Payments</h3>
+                <p>Fast & secure payment option</p>
+                <small class="offer-code">Multiple payment methods</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured">
+        <div class="container">
+            <h2>Featured Products</h2>
+            <div class="products-grid" id="featuredProducts">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Clothes Category -->
+    <section id="clothes" class="category">
+        <div class="container">
+            <h2>Latest Collection - Clothes</h2>
+            <div class="filter-section">
+                <button class="filter-btn active" onclick="filterByPrice('all')">All</button>
+                <button class="filter-btn" onclick="filterByPrice('low')">₹500 - ₹1000</button>
+                <button class="filter-btn" onclick="filterByPrice('mid')">₹1000 - ₹2000</button>
+                <button class="filter-btn" onclick="filterByPrice('high')">Above ₹2000</button>
+            </div>
+            <div class="products-grid" id="clothesProducts">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Shoes Category -->
+    <section id="shoes" class="category">
+        <div class="container">
+            <h2>Premium Shoes Collection</h2>
+            <div class="filter-section">
+                <button class="filter-btn active" onclick="filterShoesByPrice('all')">All</button>
+                <button class="filter-btn" onclick="filterShoesByPrice('low')">₹1000 - ₹2000</button>
+                <button class="filter-btn" onclick="filterShoesByPrice('mid')">₹2000 - ₹4000</button>
+                <button class="filter-btn" onclick="filterShoesByPrice('high')">Above ₹4000</button>
+            </div>
+            <div class="products-grid" id="shoesProducts">
+                <!-- Products will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2>What Our Customers Say</h2>
+            <div class="reviews-carousel" id="reviewsCarousel">
+                <!-- Reviews will be populated by JavaScript -->
+            </div>
+            <div class="carousel-controls">
+                <button class="carousel-btn prev" onclick="prevReview()"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn next" onclick="nextReview()"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Join Our Newsletter</h2>
+            <p>Get exclusive offers and early access to new collections</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>About Us</h4>
+                    <p>TrendyStyle is your one-stop fashion destination for affordable, stylish clothing and accessories for men and women across India.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#homes">Home</a></li>
+                        <li><a href="#clothes">Clothes</a></li>
+                        <li><a href="#shoes">Shoes</a></li>
+                        <li><a href="#offers">Special Offers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">Return Policy</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Connect With Us</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                    <p class="delivery-info">🚚 Fast Delivery Across India</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 TrendyStyle. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Shopping Cart</h3>
+            <button class="close-btn" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Your cart is empty</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <p>Subtotal: <span id="subtotal">₹0</span></p>
+                <p>GST (18%): <span id="gst">₹0</span></p>
+                <p class="total">Total: <span id="total">₹0</span></p>
+            </div>
+            <button class="btn btn-primary btn-block" onclick="goToCheckout()" id="checkoutBtn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content checkout-modal">
+            <button class="close-btn" onclick="closeCheckout()"><i class="fas fa-times"></i></button>
+            <h2>Checkout</h2>
+            <form class="checkout-form" onsubmit="completeOrder(event)">
+                <div class="form-section">
+                    <h3>Shipping Address</h3>
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="tel" placeholder="Phone Number" required>
+                    <input type="text" placeholder="Street Address" required>
+                    <div class="form-row">
+                        <input type="text" placeholder="City" required>
+                        <input type="text" placeholder="State" required>
+                        <input type="text" placeholder="Postal Code" required>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Payment Method</h3>
+                    <label class="radio-label">
+                        <input type="radio" name="payment" value="upi" checked>
+                        <span>UPI Payment</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="payment" value="credit">
+                        <span>Credit/Debit Card</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="payment" value="cod">
+                        <span>Cash on Delivery</span>
+                    </label>
+                </div>
+
+                <div class="form-section">
+                    <h3>Order Summary</h3>
+                    <p>Subtotal: <span id="checkoutSubtotal">₹0</span></p>
+                    <p>Shipping: <span id="checkoutShipping">FREE</span></p>
+                    <p>GST (18%): <span id="checkoutGst">₹0</span></p>
+                    <p class="total">Total Amount: <span id="checkoutTotal">₹0</span></p>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Complete Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content product-modal">
+            <button class="close-btn" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
+            <div class="product-detail">
+                <div class="product-image">
+                    <img id="modalProductImage" src="" alt="Product">
+                </div>
+                <div class="product-info">
+                    <h2 id="modalProductName"></h2>
+                    <p id="modalProductCategory" class="category-tag"></p>
+                    <div class="product-rating">
+                        <div id="modalProductRating"></div>
+                        <span id="modalProductReviews">0 reviews</span>
+                    </div>
+                    <p id="modalProductDescription"></p>
+                    <div class="price-section">
+                        <p class="price">₹<span id="modalProductPrice"></span></p>
+                        <p class="discount" id="modalProductDiscount"></p>
+                    </div>
+                    <div class="size-section">
+                        <label>Size/Size:</label>
+                        <div id="modalProductSizes" class="sizes"></div>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="addToCartFromModal()">Add to Cart</button>
+                    <button class="btn btn-secondary btn-block" onclick="closeProductModal()">Continue Shopping</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success-modal">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Order Placed Successfully! ✓</h2>
+            <p id="orderId"></p>
+            <p>Thank you for shopping at TrendyStyle. Your order will be delivered soon.</p>
+            <button class="btn btn-primary" onclick="closeSuccess()">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeAllModals()"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
